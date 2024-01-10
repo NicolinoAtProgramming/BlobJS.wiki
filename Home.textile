@@ -21,5 +21,18 @@ var blob1 = BlobJS.templates.createBlob(
 world.add(blob1);
 setInterval(function() {
    world.update();
+   var particles = world.getParticles();
+   for (var i = 0; i < particles.length; i++) {
+      const pos = particles[i].getPosition();
+      ctx.beginPath();
+      ctx.arc(pos.x,pos.y,pos.radius,0,Math.PI*2);
+      ctx.stroke();
+   }
 }, 1);
 </code></pre>
+
+What the code does:
+canvas: canvas node
+ctx: canvas 2D context
+world: BlobJS world
+blob1: a circle with x, y, radius, points (how many points in the circle), color (optional), particle mass for each particle, hardness (how hard the blob is), particleRadius: the radius of each particle.
