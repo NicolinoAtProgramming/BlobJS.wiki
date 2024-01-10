@@ -1,0 +1,25 @@
+Welcome to the BlobJS wiki!
+BlobJS is a JavaScript library for soft body physics and was started in 9th January 2024.
+Here's a simple example:
+
+<pre><code>
+var canvas = document.getEleemntById("canvas");
+var ctx = canvas.getContext("2d");
+var world = new BlobJS.World();
+var blob1 = BlobJS.templates.createBlob(
+{
+  x: 100,
+  y: 100,
+  points: 40
+  radius: 100,
+  color: "blue",
+  mass: 0.5,
+  hardness: 0.5,
+  particleRadius: 25
+}
+);
+world.add(blob1);
+setInterval(function() {
+   world.update();
+}, 1);
+</code></pre>
